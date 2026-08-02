@@ -1,0 +1,86 @@
+# ============================
+# Dependencies
+# ============================
+node_modules/
+**/node_modules/
+
+# ============================
+# Environment Variables (Secrets)
+# ============================
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# ============================
+# Build Outputs & Cache
+# ============================
+.next/
+out/
+build/
+dist/
+**/dist/
+**/.next/
+.cache/
+.parcel-cache/
+.turbo/
+.eslintcache
+*.tsbuildinfo
+
+# ============================
+# Logs
+# ============================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ============================
+# Runtime & Temp Files
+# ============================
+pids
+*.pid
+*.seed
+*.pid.lock
+tmp/
+temp/
+*.tmp
+
+# ============================
+# Uploads / Media Storage
+# ============================
+backend/uploads/
+uploads/
+
+# ============================
+# Coverage / Test Outputs
+# ============================
+coverage/
+.nyc_output/
+
+# ============================
+# Operating System & IDEs
+# ============================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ============================
+# Deployments
+# ============================
+.vercel
