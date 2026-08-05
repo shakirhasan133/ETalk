@@ -84,3 +84,6 @@ desktop.ini
 # Deployments
 # ============================
 .vercel
+
+# Local Netlify folder
+.netlify
