@@ -22,13 +22,13 @@ const server = http.createServer(app);
 // Socket.io initialization with CORS
 const io = new Server(server, {
   cors: {
-    origin: '*', // Allow all client origins during development
+    origin: 'http://localhost:3000', // Allow all client origins during development
     methods: ['GET', 'POST'],
   },
 });
 
 // Middleware
-app.use(cors({ origin: '*' }));
+app.use(cors({ origin: 'http://localhost:3000' }));
 app.use(express.json());
 app.use('/api', apiRateLimiter);
 
