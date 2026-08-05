@@ -1,0 +1,134 @@
+# ============================
+# Dependencies
+# ============================
+node_modules/
+**/node_modules/
+
+# ============================
+# Environment Variables
+# ============================
+.env
+.env.*
+!.env.example
+
+frontend/.env
+frontend/.env.*
+backend/.env
+backend/.env.*
+Antigravity_MVP_Prompt
+
+# ============================
+# Next.js
+# ============================
+.next/
+out/
+build/
+
+# ============================
+# React / Vite
+# ============================
+dist/
+
+# ============================
+# Logs
+# ============================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ============================
+# Runtime Files
+# ============================
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# ============================
+# Cache
+# ============================
+.cache/
+.parcel-cache/
+.turbo/
+.eslintcache
+
+# ============================
+# Coverage
+# ============================
+coverage/
+.nyc_output/
+
+# ============================
+# TypeScript
+# ============================
+*.tsbuildinfo
+
+# ============================
+# Operating System
+# ============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================
+# IDEs
+# ============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ============================
+# MongoDB
+# ============================
+*.mongodb
+dump/
+mongodb-data/
+
+# ============================
+# Uploads
+# ============================
+backend/uploads/
+uploads/
+
+# ============================
+# Temporary Files
+# ============================
+tmp/
+temp/
+*.tmp
+
+# ============================
+# Environment Config
+# ============================
+.vercel
+.vercel/
+.env.production
+.env.development
+.env.test
+
+# ============================
+# Package Manager
+# ============================
+.pnpm-store/
+.npm/
+
+# ============================
+# Miscellaneous
+# ============================
+*.local
+*.bak
+*.orig
+*.rej
+
+# ============================
+# Optional Lock Files
+# (Keep only the one you use)
+# ============================
+
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
