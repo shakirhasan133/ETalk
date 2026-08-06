@@ -4,14 +4,21 @@ import { useEffect, useState, useRef } from 'react';
 import { io, Socket } from 'socket.io-client';
 
 function getSocketUrl(): string {
-  if (process.env.NEXT_PUBLIC_SOCKET_URL) {
-    return process.env.NEXT_PUBLIC_SOCKET_URL;
+  let url = process.env.NEXT_PUBLIC_SOCKET_URL || process.env.NEXT_PUBLIC_API_URL;
+  if (!url) {
+    if (typeof window !== 'undefined') {
+      const host = window.location.hostname || 'localhost';
+      url = `http://${host}:5000`;
+    } else {
+      url = 'http://localhost:5000';
+    }
   }
-  if (typeof window !== 'undefined') {
-    const host = window.location.hostname || 'localhost';
-    return `http://${host}:5000`;
+
+  url = url.trim().replace(/\/+$/, '');
+  if (url.endsWith('/api')) {
+    url = url.slice(0, -4);
   }
-  return 'http://localhost:5000';
+  return url.replace(/\/+$/, '');
 }
 
 export function useSocket() {

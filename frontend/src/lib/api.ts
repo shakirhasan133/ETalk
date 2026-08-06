@@ -1,14 +1,25 @@
 import { Room } from '../types';
 
 function getApiBaseUrl(): string {
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL;
+  let url = process.env.NEXT_PUBLIC_API_URL;
+  if (!url) {
+    if (typeof window !== 'undefined') {
+      const host = window.location.hostname || 'localhost';
+      url = `http://${host}:5000/api`;
+    } else {
+      url = 'http://localhost:5000/api';
+    }
   }
-  if (typeof window !== 'undefined') {
-    const host = window.location.hostname || 'localhost';
-    return `http://${host}:5000/api`;
+
+  // Clean whitespace and trailing slashes
+  url = url.trim().replace(/\/+$/, '');
+
+  // Ensure /api path is present
+  if (!url.endsWith('/api')) {
+    url = `${url}/api`;
   }
-  return 'http://localhost:5000/api';
+
+  return url;
 }
 
 export async function fetchRooms(language?: string, search?: string): Promise<Room[]> {
